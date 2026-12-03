@@ -13,17 +13,17 @@
   "levels": [
     {
       "depth": 1,
-      "active_prefixes": 40,
-      "normalized_entropy": 0.6513165132317967,
-      "max_bucket": 91,
-      "p95_bucket": 87
+      "active_prefixes": 7,
+      "normalized_entropy": 0.925412422631904,
+      "max_bucket": 102,
+      "p95_bucket": 102
     },
     {
       "depth": 2,
-      "active_prefixes": 62,
-      "normalized_entropy": 0.8783317006475191,
+      "active_prefixes": 31,
+      "normalized_entropy": 0.9666505137529265,
       "max_bucket": 48,
-      "p95_bucket": 28
+      "p95_bucket": 33
     },
     {
       "depth": 3,
@@ -37,11 +37,11 @@
   "prefix_churn": [
     {
       "depth": 1,
-      "churn": 0.10779816513761468
+      "churn": 0.016055045871559634
     },
     {
       "depth": 2,
-      "churn": 0.6513761467889908
+      "churn": 0.6444954128440367
     },
     {
       "depth": 3,

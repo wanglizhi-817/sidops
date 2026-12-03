@@ -24,18 +24,24 @@ def align_by_anchor_overlap(old: Mapping[str, SID], fresh: Mapping[str, SID]) ->
             relabel[new_sid] = old_sid
             matched_new.add(new_sid)
             matched_old.add(old_sid)
-    used = set(old.values()) | set(relabel.values())
+    # Reuse retired/unmatched old paths before expanding the serving vocabulary.
+    # This preserves decoder shape when the new cluster count fits old capacity.
+    available_old = iter(sorted(set(old.values()) - matched_old))
+    used = set(relabel.values())
     next_id = 0
     for new_sid in sorted(set(fresh.values())):
         if new_sid in relabel:
             continue
-        replacement = (f"vnext:{next_id}",) + new_sid[1:]
-        while replacement in used:
-            next_id += 1
+        try:
+            replacement = next(available_old)
+        except StopIteration:
             replacement = (f"vnext:{next_id}",) + new_sid[1:]
+            while replacement in used:
+                next_id += 1
+                replacement = (f"vnext:{next_id}",) + new_sid[1:]
+            next_id += 1
         relabel[new_sid] = replacement
         used.add(replacement)
-        next_id += 1
     aligned = {item_id: relabel[sid] for item_id, sid in fresh.items()}
     common = set(old) & set(fresh)
     naive_churn = sum(old[item_id] != fresh[item_id] for item_id in common)
@@ -47,6 +53,8 @@ def align_by_anchor_overlap(old: Mapping[str, SID], fresh: Mapping[str, SID]) ->
         "naive_item_churn": naive_churn / max(1, len(common)),
         "aligned_item_churn": aligned_churn / max(1, len(common)),
         "clusters_reused": len(matched_new),
+        "old_paths_recycled": min(len(set(fresh.values())) - len(matched_new), len(set(old.values())) - len(matched_old)),
+        "vocabulary_expansions": max(0, len(set(fresh.values())) - len(set(old.values()))),
         "fresh_clusters": len(set(fresh.values())),
         "aliases": [
             {"from": "/".join(old[item_id]), "to": "/".join(aligned[item_id]), "item_id": item_id}

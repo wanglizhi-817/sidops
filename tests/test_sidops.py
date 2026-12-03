@@ -47,6 +47,12 @@ class SIDOpsTests(unittest.TestCase):
         self.assertLessEqual(stable["item_churn"], naive["item_churn"])
         self.assertAlmostEqual(stable["category_purity"], naive["category_purity"])
         self.assertAlmostEqual(plan["aligned_item_churn"], stable["item_churn"])
+        expected_expansion = max(0, len(set(fresh.values())) - len(set(old.values())))
+        self.assertEqual(plan["vocabulary_expansions"], expected_expansion)
+        self.assertEqual({len(sid) for sid in aligned.values()}, {len(sid) for sid in old.values()})
+        self.assertLessEqual(
+            len({sid[0] for sid in aligned.values()}), len({sid[0] for sid in old.values()}) + expected_expansion
+        )
 
     def test_trie_rejects_invalid_paths_and_resolves_collisions(self):
         mapping = fit_semantic_ids(self.first, widths=(3, 2, 2), seed=5)
