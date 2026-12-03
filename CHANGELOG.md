@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-03
+
+- Recycle unmatched retired paths before expanding the decoder vocabulary
+- Report recycled paths and necessary vocabulary expansions in migration plans
+- Add fixed-depth and bounded-vocabulary migration gates
+
 ## 0.1.0 — 2026-12-03
 
 - Deterministic hierarchical Semantic ID baseline
