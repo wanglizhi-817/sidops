@@ -1,0 +1,14 @@
+name: Tokenizer or serving adapter
+description: Add a production-compatible adapter with parity evidence
+title: "[adapter] "
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Production problem
+      description: Describe catalog scale, code shape, refresh cadence and serving constraint.
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: Contract and parity test
+    validations: {required: true}

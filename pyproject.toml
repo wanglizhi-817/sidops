@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sidops"
+version = "0.1.0"
+description = "Production lifecycle control plane for semantic IDs in generative recommenders"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "SIDOps contributors"}]
+keywords = ["generative-recommendation", "semantic-id", "cold-start", "recommender-systems"]
+
+[project.scripts]
+sidops = "sidops.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/wanglizhi-817/sidops"
+Repository = "https://github.com/wanglizhi-817/sidops"
+Issues = "https://github.com/wanglizhi-817/sidops/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

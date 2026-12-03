@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "items": 480,
+  "new_items": 0,
+  "sid_depth": 3,
+  "unique_full_sids": 118,
+  "full_collision_rate": 0.9479166666666666,
+  "max_full_collision": 16,
+  "category_purity": 1.0,
+  "tail_collision_rate": 0.9583333333333334,
+  "head_collision_rate": 0.9375,
+  "new_item_coverage": 0.0,
+  "levels": [
+    {
+      "depth": 1,
+      "active_prefixes": 6,
+      "normalized_entropy": 0.9999999999999999,
+      "max_bucket": 80,
+      "p95_bucket": 80
+    },
+    {
+      "depth": 2,
+      "active_prefixes": 30,
+      "normalized_entropy": 0.9629231636725155,
+      "max_bucket": 35,
+      "p95_bucket": 29
+    },
+    {
+      "depth": 3,
+      "active_prefixes": 118,
+      "normalized_entropy": 0.9443052775146238,
+      "max_bucket": 16,
+      "p95_bucket": 11
+    }
+  ]
+}

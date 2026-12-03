@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "items": 596,
+  "new_items": 160,
+  "sid_depth": 3,
+  "unique_full_sids": 119,
+  "full_collision_rate": 0.964765100671141,
+  "max_full_collision": 25,
+  "category_purity": 1.0,
+  "tail_collision_rate": 0.9664429530201343,
+  "head_collision_rate": 0.9630872483221476,
+  "new_item_coverage": 1.0,
+  "levels": [
+    {
+      "depth": 1,
+      "active_prefixes": 6,
+      "normalized_entropy": 0.9999937222481688,
+      "max_bucket": 100,
+      "p95_bucket": 100
+    },
+    {
+      "depth": 2,
+      "active_prefixes": 30,
+      "normalized_entropy": 0.9664919373302292,
+      "max_bucket": 36,
+      "p95_bucket": 35
+    },
+    {
+      "depth": 3,
+      "active_prefixes": 119,
+      "normalized_entropy": 0.9479170991206174,
+      "max_bucket": 25,
+      "p95_bucket": 12
+    }
+  ],
+  "item_churn": 0.9403669724770642,
+  "prefix_churn": [
+    {
+      "depth": 1,
+      "churn": 0.0
+    },
+    {
+      "depth": 2,
+      "churn": 0.8532110091743119
+    },
+    {
+      "depth": 3,
+      "churn": 0.9403669724770642
+    }
+  ]
+}

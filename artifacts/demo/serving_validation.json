@@ -1,0 +1,11 @@
+{
+  "traces": 51,
+  "valid_path_rate": 0.9803921568627451,
+  "ambiguous_path_rate": 0.9607843137254902,
+  "invalid_examples": [
+    [
+      "invalid",
+      "path"
+    ]
+  ]
+}
