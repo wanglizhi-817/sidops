@@ -19,11 +19,16 @@ def _entropy(counts: Sequence[int]) -> float:
 def audit_mapping(
     items: Sequence[CatalogItem], mapping: Mapping[str, SID], previous: Mapping[str, SID] | None = None
 ) -> dict[str, object]:
+    if not items:
+        raise ValueError("catalog cannot be empty")
     by_id = {item.item_id: item for item in items}
     missing = sorted(set(by_id) - set(mapping))
     unknown = sorted(set(mapping) - set(by_id))
     if missing or unknown:
         raise ValueError(f"mapping/catalog mismatch missing={len(missing)} unknown={len(unknown)}")
+    depths_present = {len(sid) for sid in mapping.values()}
+    if depths_present == {0} or len(depths_present) != 1 or any(not token.strip() for sid in mapping.values() for token in sid):
+        raise ValueError("every Semantic ID must have one common positive depth and non-empty tokens")
     groups: dict[SID, list[CatalogItem]] = defaultdict(list)
     for item_id, sid in mapping.items():
         groups[sid].append(by_id[item_id])

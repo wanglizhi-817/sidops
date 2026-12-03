@@ -74,6 +74,15 @@ class SIDOpsTests(unittest.TestCase):
         saved = json.loads((self.root / "out" / "comparison.json").read_text())
         self.assertEqual(saved["schema_version"], "1.0")
 
+    def test_audit_rejects_empty_or_malformed_identity_space(self):
+        with self.assertRaises(ValueError):
+            audit_mapping([], {})
+        mapping = fit_semantic_ids(self.first, widths=(3, 2, 2), seed=5)
+        first_id = next(iter(mapping))
+        mapping[first_id] = ("", "bad", "path")
+        with self.assertRaises(ValueError):
+            audit_mapping(self.first, mapping)
+
 
 if __name__ == "__main__":
     unittest.main()

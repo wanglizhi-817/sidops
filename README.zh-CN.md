@@ -1,74 +1,78 @@
-<div align="center">
-  <img src="docs/assets/sidops-hero.svg" alt="SIDOps" width="880" />
-  <p><strong>Semantic ID 是生产状态，不是一次性预处理产物。</strong></p>
-  <p><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="docs/technical-report.zh-CN.md">中文技术报告</a></p>
-</div>
+# SIDOps
 
-SIDOps 是生成式推荐 Semantic ID 的生产生命周期控制面。它把 `item → token path` 当作多模态表征、长序列、生成解码、在线目录和回滚共同依赖的**版本化契约**。
+[English](README.md) | 简体中文 | [技术报告](docs/technical-report.zh-CN.md) | [接入协议](docs/industrial-protocol.md)
 
-这不是“LLM embedding 拼进 DIN”。项目解决采用语义 token 之后真正困难的问题：
+Semantic ID 版本审计与迁移工具。适用于生成式推荐中 `item → token path` 发生重训、扩容或目录变更时的发布评审。
 
-- 零行为新品如何当天进入词表，而不是等待协同信号？
-- codebook 重训会让多少老商品身份变化？
-- 长尾商品是否被压进高碰撞 bucket？
-- 如何在语义分区不变的情况下复用稳定 token？
-- generator、历史序列、Trie、缓存和策略如何双版本迁移与回滚？
+## 业务问题
 
-## 五分钟跑通
+Semantic ID 不只是离线聚类结果。它同时被训练 target、用户历史、生成器词表、约束解码 Trie、缓存和在线目录引用。codebook 改版如果缺少版本治理，会出现：
 
-```bash
-git clone https://github.com/wanglizhi-817/sidops.git
-cd sidops
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e .
-sidops demo --out-dir artifacts/demo
-```
+- 老商品 token 大面积变化，历史序列和训练 target 失效；
+- 新品没有合法路径或只能进入高碰撞 bucket；
+- generator 仍输出旧路径，线上目录已经切到新版本；
+- 回滚时找不到旧 ID、alias 或 tombstone。
 
-确定性演示构造两个目录快照，包含表征漂移、44 个下架商品和 160 个零行为新品：
+SIDOps 管理的是这套身份契约，不负责发明新的多模态 encoder 或生成模型。
 
-| 结果 | 数值 |
-|---|---:|
-| 共同商品 | 436 |
-| 直接重建 ID churn | 94.04% |
-| 锚点对齐后 churn | 71.56% |
-| churn 绝对下降 | 22.48pp |
-| 新品 token 覆盖率 | 100% |
-| 语义分区/纯度变化 | 0 |
+## 发布前要回答的问题
 
-这是合成目录压力实验，不是推荐收益。剩余 churn 仍高，恰恰说明“稳定标签重映射”只解决任意编号置换，真实分区漂移需要分层匹配、增量分配和 generator-aware 回放。
+| 问题 | 输出 |
+|---|---|
+| 新目录是否完整覆盖 | missing/unknown item、new-item coverage |
+| 码本容量是否健康 | 各层利用率、熵、最大/P95 bucket、碰撞率 |
+| 长尾是否被挤压 | 头部/尾部 collision 对比 |
+| 改版影响多大 | 商品级 churn、prefix churn、alias 数量 |
+| 能否安全切换 | shadow、dual-read、dual-write、cutover、tombstone 计划 |
+| 解码是否合法 | Trie next-token、合法路径和碰撞解析 |
 
-## v0.1 能力
+## 输入
 
-- 任意文本/图像/多模态 embedding 的确定性层次 tokenizer 基线；
-- 利用率、熵、碰撞、类目纯度、头尾容量审计；
-- 商品级和前缀级 churn、上新、下架与受影响路径；
-- 基于共同商品锚点的 code 空间对齐，不改变新分区；
-- shadow → dual-read → dual-write → cutover → tombstone 的迁移计划；
-- 约束解码 Trie、合法路径检查和碰撞解析接口；
-- JSON/CSV/HTML 审计产物，核心运行零依赖。
-
-## 为什么它同时属于冷启动、长序列和生成式推荐
-
-多模态/世界知识为新品提供零行为语义；Semantic ID 把这种语义离散化为生成目标；用户几千条历史被表示为 token 序列；生成器通过受约束解码连接实时目录。但只要 codebook 改版，历史 token、训练 target、在线缓存和解码路径都会同时失效。SIDOps 管理的就是这个跨层契约。
-
-## 数据合同
+目录与 embedding：
 
 ```text
 item_id,category,popularity,is_new,emb_0,emb_1,...,emb_n
 ```
 
-Embedding 可来自 MLLM、协同编码器或二者对齐空间。SIDOps 不把某个 encoder 包装成创新，而是验证其形成的身份系统能否稳定、可服务、可迁移。
+生产评审还应保留旧/新 mapping、encoder 版本、codebook 版本、生成器版本、目录快照时间和回滚版本。embedding 可以来自多模态或协同模型，SIDOps 不绑定具体 encoder。
 
-## 工业边界
+## 使用方式
 
-- token 覆盖不等于新品获得曝光或成交；
-- 类目纯度不等于推荐相关性；
-- mapping 审计不能替代冻结 generator 的回放；
-- 同 code 数量不等于同 GPU 延迟；
-- 生产上线必须双读、影子、灰度、回滚和在线实验。
+```bash
+python3 -m pip install -e .
 
-完整门禁见[工业接入协议](docs/industrial-protocol.md)，方向调研和技术设计见[技术报告](docs/technical-report.zh-CN.md)。
+sidops audit /secure/catalog_v2.csv /secure/mapping_v2.csv \
+  --previous /secure/mapping_v1.csv \
+  --out /secure/sid_audit.json
 
-## 许可证
+sidops migrate /secure/mapping_v1.csv /secure/mapping_v2.csv \
+  --out-dir /secure/sid_migration
+```
 
-MIT。
+审计会拒绝空目录、catalog/mapping 不一致、深度不一致和空 token。
+
+## 正确理解对齐能力
+
+当前 anchor overlap 解决的是终端 ID 的标签置换和旧路径复用，用于降低不必要的 item churn。它不会改变新 codebook 的商品分区，也不能证明层级 prefix 语义和 generator 行为保持不变。
+
+因此迁移计划明确标记为 `terminal-id relabeling`。正式 cutover 前必须对冻结 generator 做回放，验证：
+
+- target token likelihood 和合法路径率；
+- prefix 级流量、碰撞和目录解析；
+- 新品、长尾和核心类目的召回；
+- 双版本缓存、alias、tombstone 和回滚。
+
+## 当前成熟度
+
+- mapping 审计、终端 churn 分析、Trie 和迁移状态机可用于生产接入；
+- 仓库内 tokenizer 是确定性基线，只用于协议测试，不是生产量化器；
+- 尚未内置冻结 generator replay adapter，因此单靠当前报告不能批准线上切换；
+- 合成目录结果不代表推荐收益。
+
+项目价值应以减少 codebook 改版事故、降低无意义 churn、缩短迁移周期和提升新品合法覆盖衡量。
+
+```bash
+make test
+```
+
+路线图见 [ROADMAP.md](ROADMAP.md)，许可证为 MIT。

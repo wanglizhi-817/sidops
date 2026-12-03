@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-04
+
+- Reject empty catalogs, inconsistent Semantic ID depths and empty tokens
+- Mark anchor alignment honestly as terminal-ID relabeling pending frozen-generator replay
+- Reframe documentation around codebook release risk, migration evidence and measurable incident reduction
+
 ## 0.1.1 — 2026-12-03
 
 - Recycle unmatched retired paths before expanding the decoder vocabulary
