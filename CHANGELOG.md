@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — 2026-12-04
+
+- Add a release-qualification and dual-version migration diagram to both READMEs
+
 ## 0.1.2 — 2026-12-04
 
 - Reject empty catalogs, inconsistent Semantic ID depths and empty tokens

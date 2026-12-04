@@ -2,6 +2,8 @@
 
 English | [简体中文](README.zh-CN.md) | [Technical report](docs/technical-report.zh-CN.md) | [Integration protocol](docs/industrial-protocol.md)
 
+<img src="docs/assets/sidops-hero.svg" alt="Semantic ID release and migration flow" width="100%" />
+
 Version audit and migration tooling for Semantic IDs in generative recommenders. It reviews changes to the `item → token path` contract before codebook rollout.
 
 ## Problem

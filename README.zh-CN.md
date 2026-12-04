@@ -2,6 +2,8 @@
 
 [English](README.md) | 简体中文 | [技术报告](docs/technical-report.zh-CN.md) | [接入协议](docs/industrial-protocol.md)
 
+<img src="docs/assets/sidops-hero.svg" alt="Semantic ID 发布与迁移流程" width="100%" />
+
 Semantic ID 版本审计与迁移工具。适用于生成式推荐中 `item → token path` 发生重训、扩容或目录变更时的发布评审。
 
 ## 业务问题
