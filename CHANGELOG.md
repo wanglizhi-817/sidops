@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — 2026-12-04
+
+- Mark every terminal-ID alignment plan as not qualified for serving cutover
+- Emit explicit blocking gates for hierarchy, generator replay, catalog parity and rollback rehearsal
+
 ## 0.1.3 — 2026-12-04
 
 - Add a release-qualification and dual-version migration diagram to both READMEs

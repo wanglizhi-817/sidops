@@ -48,11 +48,11 @@ The audit rejects empty catalogs, catalog/mapping mismatches, inconsistent path 
 
 ## Alignment scope
 
-Anchor-overlap alignment removes terminal-ID label permutation and reuses retired paths. It does not prove that hierarchical prefix semantics or generator behavior are preserved. Migration plans therefore state `terminal-id relabeling`; a frozen-generator replay must qualify token likelihood, valid-path rate, prefix traffic, collision resolution, cold/tail recall, aliases, and rollback before cutover.
+Anchor-overlap alignment removes terminal-ID label permutation and reuses retired paths. It does not prove that hierarchical prefix semantics or generator behavior are preserved. Every generated plan therefore sets `cutover_qualified=false` until external evidence clears hierarchical preservation, frozen-generator replay, online catalog parity, and rollback rehearsal.
 
 ## Maturity
 
-Mapping audit, terminal churn analysis, trie validation, and migration state planning are integration-ready. The bundled tokenizer is a deterministic protocol fixture, not a production quantizer. There is not yet a frozen-generator replay adapter, so SIDOps alone cannot authorize a serving cutover. Synthetic catalog results are not recommendation lift.
+Mapping audit, terminal churn analysis, trie validation, and migration state planning are usable for pre-integration offline review, but they do not authorize cutover. The bundled tokenizer is a deterministic protocol fixture, not a production quantizer. There is not yet a frozen-generator replay adapter, so SIDOps alone cannot authorize a serving cutover. Synthetic catalog results are not recommendation lift.
 
 Measure value by avoided codebook incidents, lower unnecessary churn, shorter migration lead time, and valid cold-item coverage.
 

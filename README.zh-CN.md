@@ -55,7 +55,7 @@ sidops migrate /secure/mapping_v1.csv /secure/mapping_v2.csv \
 
 ## 正确理解对齐能力
 
-当前 anchor overlap 解决的是终端 ID 的标签置换和旧路径复用，用于降低不必要的 item churn。它不会改变新 codebook 的商品分区，也不能证明层级 prefix 语义和 generator 行为保持不变。
+当前 anchor overlap 解决的是终端 ID 的标签置换和旧路径复用，用于降低不必要的 item churn。它不会改变新 codebook 的商品分区，也不能证明层级 prefix 语义和 generator 行为保持不变。所有迁移计划因此固定输出 `cutover_qualified=false`，直到外部系统补齐层级保持、冻结 generator 回放、在线目录 parity 和回滚演练。
 
 因此迁移计划明确标记为 `terminal-id relabeling`。正式 cutover 前必须对冻结 generator 做回放，验证：
 
@@ -66,7 +66,7 @@ sidops migrate /secure/mapping_v1.csv /secure/mapping_v2.csv \
 
 ## 当前成熟度
 
-- mapping 审计、终端 churn 分析、Trie 和迁移状态机可用于生产接入；
+- mapping 审计、终端 churn 分析、Trie 和迁移状态机可用于接入前离线审计，但不会批准 cutover；
 - 仓库内 tokenizer 是确定性基线，只用于协议测试，不是生产量化器；
 - 尚未内置冻结 generator replay adapter，因此单靠当前报告不能批准线上切换；
 - 合成目录结果不代表推荐收益。

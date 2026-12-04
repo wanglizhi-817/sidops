@@ -48,6 +48,13 @@ def align_by_anchor_overlap(old: Mapping[str, SID], fresh: Mapping[str, SID]) ->
     aligned_churn = sum(old[item_id] != aligned[item_id] for item_id in common)
     plan = {
         "alignment_scope": "terminal-id relabeling; prefix semantics require generator replay qualification",
+        "cutover_qualified": False,
+        "blocking_gates": [
+            "hierarchical-prefix-preservation",
+            "frozen-generator-replay",
+            "online-catalog-parity",
+            "rollback-rehearsal",
+        ],
         "common_items": len(common),
         "new_items": len(set(fresh) - set(old)),
         "removed_items": len(set(old) - set(fresh)),

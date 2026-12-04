@@ -45,6 +45,8 @@ class SIDOpsTests(unittest.TestCase):
         naive = audit_mapping(self.second, fresh, old)
         stable = audit_mapping(self.second, aligned, old)
         self.assertLessEqual(stable["item_churn"], naive["item_churn"])
+        self.assertFalse(plan["cutover_qualified"])
+        self.assertIn("frozen-generator-replay", plan["blocking_gates"])
         self.assertAlmostEqual(stable["category_purity"], naive["category_purity"])
         self.assertAlmostEqual(plan["aligned_item_churn"], stable["item_churn"])
         expected_expansion = max(0, len(set(fresh.values())) - len(set(old.values())))
@@ -73,6 +75,7 @@ class SIDOpsTests(unittest.TestCase):
         self.assertTrue((self.root / "out" / "migration_plan.json").exists())
         saved = json.loads((self.root / "out" / "comparison.json").read_text())
         self.assertEqual(saved["schema_version"], "1.0")
+        self.assertFalse(result["plan"]["cutover_qualified"])
 
     def test_audit_rejects_empty_or_malformed_identity_space(self):
         with self.assertRaises(ValueError):
